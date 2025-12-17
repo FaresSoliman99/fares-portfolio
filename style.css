@@ -1234,29 +1234,29 @@ footer a {
 
     .nav-close-btn {
         position: absolute;
-        background: url(..images/images/close-outline.svg)no-repeat;
-        filter: var(--color-filter);
-        background-size: 12px;
-        background-position: center;
         width: 40px;
         height: 40px;
         top: 0;
         right: 0;
         margin: 10px;
         cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2em;
+        color: var(--first-color);
     }
 
 
     .nav-menu-btn {
-        background: url(..images/images/reorder-three-outline.svg)no-repeat;
-        filter: var(--color-filter);
-        background-size: 30px;
-        background-position: center;
         width: 40px;
         height: 40px;
         cursor: pointer;
-        display: block;
-
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2em;
+        color: var(--first-color);
     }
 
 }
