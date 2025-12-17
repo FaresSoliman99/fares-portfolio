@@ -1,76 +1,24 @@
 // Navigation bar effects on scroll
-window.addEventListener("scroll", function(){
+window.addEventListener("scroll", function () {
     const header = document.querySelector("header");
     header.classList.toggle("sticky", window.scrollY > 0);
 });
 
-
-////////////////////// Portfolio section model
-const portfolioModals = document.querySelectorAll(".portfolio-model");
-const imgCards = document.querySelectorAll(".img-card");
-const portfolioCloseBtns= document.querySelectorAll(".portfolio-close-btn");
-
-
-var portfolioModal = function(modalClick){
-   portfolioModals[modalClick].classList.add("active");
-}
-
-
-imgCards.forEach((imgCard, i)=>{
-    imgCard.addEventListener("click", ()=>{
-        portfolioModal(i);
-    });
-});
-
-portfolioCloseBtns.forEach((portfolioCloseBtn)=>{
-    portfolioCloseBtn.addEventListener("click", ()=>{
-        portfolioModals.forEach((portfoliomodalView)=>{
-           portfoliomodalView.classList.remove("active");
-        });
-    });
-});
-
-//////////dark/light button
-const themeBtn = document.querySelector(".theme-btn");
-themeBtn.addEventListener("click", ()=>{
-    document.body.classList.toggle("dark-theme");
-    themeBtn.classList.toggle("active");
-
-    localStorage.setItem("saved-theme", getCurrentTheme());
-    localStorage.setItem("saved-icon", getCurrentIcon());
-});
-
-const getCurrentTheme = () => document.body.classList.contains("dark-theme") ? "dark" : "light";
-const getCurrentIcon = () => themeBtn.classList.contains("sun") ? "sun" : "moon";
-const savedTheme = localStorage.getItem("saved-theme");
-const savedIcon = localStorage.getItem("saved-icon");
-
-if(savedTheme){
-    document.body.classList[savedTheme === "dark" ? "add" : "remove"]("dark-theme");
-    themeBtn.classList[savedIcon === "sun" ? "add" : "remove"]("sun");
-}
-
-
-
-
-
-
-/////////////////////////Scroll to top button
+// Scroll to top button
 const scrollTopBtn = document.querySelector(".scrollToTop-btn");
 
-window.addEventListener("scroll" , function(){
-    scrollTopBtn.classList.toggle("active" , window.scrolly > 500);
+window.addEventListener("scroll", function () {
+    scrollTopBtn.classList.toggle("active", window.scrollY > 500);
 });
 
-
-scrollTopBtn.addEventListener("click",()=>{
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
+scrollTopBtn.addEventListener("click", () => {
+    document.body.scrollTop = 0; // For Safari
+    document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
 });
 
-
+// Active menu link on scroll
 window.addEventListener("scroll", () => {
-    const sections = document.querySelectorAll("section")
+    const sections = document.querySelectorAll("section");
     const scrollY = window.pageYOffset;
 
     sections.forEach(current => {
@@ -78,17 +26,15 @@ window.addEventListener("scroll", () => {
         let sectionTop = current.offsetTop - 50;
         let id = current.getAttribute("id");
 
-        if(scrollY > sectionTop && scrollY <= sectionTop + sectionHeight){
+        if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
             document.querySelector(".nav-items a[href*=" + id + "]").classList.add("active");
-        }
-        else{
+        } else {
             document.querySelector(".nav-items a[href*=" + id + "]").classList.remove("active");
         }
     });
 });
 
-
-
+// Responsive navigation menu
 const menuBtn = document.querySelector(".nav-menu-btn");
 const closeBtn = document.querySelector(".nav-close-btn");
 const navigation = document.querySelector(".navigation");
@@ -102,91 +48,86 @@ closeBtn.addEventListener("click", () => {
     navigation.classList.remove("active");
 });
 
-
-navItems.forEach( navItem => {
+navItems.forEach(navItem => {
     navItem.addEventListener("click", () => {
         navigation.classList.remove("active");
     });
 });
 
-
-
-scrollReveal({
-    reset:true,
+// ScrollReveal Animations
+ScrollReveal({
+    reset: true,
     distance: '60px',
-    duration:2500,
-    delay:100
+    duration: 1500,
+    delay: 50
 });
 
-
-scrollReveal().reveal('.home .info h2, .section-title-01, section-title-02',{delay:500, origin: 'left'});
-scrollReveal().reveal('.home .info h3, .home .info p,.about-info .btn',{delay:600, origin: 'right'});
-scrollReveal().reveal('.home .info .btn,',{delay:700, origin: 'bottom'});
-scrollReveal().reveal('.media-icons i, .contact-left li',{delay:500, origin: 'left', interval: 200});
-scrollReveal().reveal('.home-img, about-img',{delay:500, origin: 'bottom'});
-scrollReveal().reveal('.about .description, contact-right',{delay:600, origin: 'right'});
-scrollReveal().reveal('.about .professional-list li',{delay:500, origin: 'right' , interval:200});
-scrollReveal().reveal('.skills-description, service-description, .contact-card, .client-swiper, contact-left h2',{delay:700, origin: 'left'});
-scrollReveal().reveal('.experience-card, .service-card, .education, .portfolio .img-card',{delay:800, origin: 'bottom', interval:200});
-scrollReveal().reveal('footer .group',{delay:500, origin: 'top', interval:200});
+ScrollReveal().reveal('.home .info h2, .section-title-01, .section-title-02', { delay: 200, origin: 'left' });
+ScrollReveal().reveal('.home .info h3, .home .info p, .about-info .btn', { delay: 300, origin: 'right' });
+ScrollReveal().reveal('.home .info .btn', { delay: 400, origin: 'bottom' });
+ScrollReveal().reveal('.media-icons i, .contact-left li', { delay: 200, origin: 'left', interval: 200 });
+ScrollReveal().reveal('.home-img, .about-img', { delay: 200, origin: 'bottom' });
+ScrollReveal().reveal('.about .description, .contact-right', { delay: 300, origin: 'right' });
+ScrollReveal().reveal('.about .professional-list li', { delay: 200, origin: 'right', interval: 200 });
+ScrollReveal().reveal('.skills-description, .services-description, .contact-card, .client-swiper, .contact-left h2', { delay: 400, origin: 'left' });
+ScrollReveal().reveal('.experience-card, .service-card, .education, .portfolio .img-card', { delay: 500, origin: 'bottom', interval: 200 });
 
 
 
-/////////////////////////// services section - modal
+// Services Section Models
 const serviceModals = document.querySelectorAll(".service-modal");
 const learnmoreBtns = document.querySelectorAll(".learn-more-btn");
 const modalCloseBtns = document.querySelectorAll(".modal-close-btn");
 
-
-var modal = function(modalClick){
+var modal = function (modalClick) {
     serviceModals[modalClick].classList.add("active");
 }
 
-
-learnmoreBtns.forEach((learnmoreBtns, i)=>{
-    learnmoreBtns.addEventListener("click", ()=>{
+learnmoreBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => {
         modal(i);
     });
 });
 
-modalCloseBtns.forEach((modalCloseBtns, i)=>{
-    modalCloseBtns.addEventListener("click", ()=>{
-        serviceModals.forEach((modalView)=>{
+modalCloseBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+        serviceModals.forEach((modalView) => {
             modalView.classList.remove("active");
         });
     });
 });
 
-/////////////////////// Portfolio section model
+
+// Portfolio Section Models
 const portfolioModals = document.querySelectorAll(".portfolio-model");
 const imgCards = document.querySelectorAll(".img-card");
-const portfolioCloseBtns= document.querySelectorAll(".portfolio-close-btn");
+const portfolioCloseBtns = document.querySelectorAll(".portfolio-close-btn");
 
-
-var portfolioModal = function(modalClick){
-   portfolioModals[modalClick].classList.add("active");
+var portfolioModal = function (modalClick) {
+    portfolioModals[modalClick].classList.add("active");
 }
 
-
-imgCards.forEach((imgCard, i)=>{
-    imgCard.addEventListener("click", ()=>{
+imgCards.forEach((imgCard, i) => {
+    imgCard.addEventListener("click", () => {
         portfolioModal(i);
     });
 });
 
-portfolioCloseBtns.forEach((portfolioCloseBtn)=>{
-    portfolioCloseBtn.addEventListener("click", ()=>{
-        portfolioModals.forEach((portfoliomodalView)=>{
-           portfoliomodalView.classList.remove("active");
+portfolioCloseBtns.forEach((portfolioCloseBtn) => {
+    portfolioCloseBtn.addEventListener("click", () => {
+        portfolioModals.forEach((portfolioModalView) => {
+            portfolioModalView.classList.remove("active");
         });
     });
 });
 
-//////////dark/light button
+
+// Light/Dark Theme Button
 const themeBtn = document.querySelector(".theme-btn");
-themeBtn.addEventListener("click", ()=>{
+
+themeBtn.addEventListener("click", () => {
     document.body.classList.toggle("dark-theme");
-    themeBtn.classList.toggle("active");
+    themeBtn.classList.toggle("sun");
 
     localStorage.setItem("saved-theme", getCurrentTheme());
     localStorage.setItem("saved-icon", getCurrentIcon());
@@ -194,15 +135,11 @@ themeBtn.addEventListener("click", ()=>{
 
 const getCurrentTheme = () => document.body.classList.contains("dark-theme") ? "dark" : "light";
 const getCurrentIcon = () => themeBtn.classList.contains("sun") ? "sun" : "moon";
+
 const savedTheme = localStorage.getItem("saved-theme");
 const savedIcon = localStorage.getItem("saved-icon");
 
-if(savedTheme){
+if (savedTheme) {
     document.body.classList[savedTheme === "dark" ? "add" : "remove"]("dark-theme");
     themeBtn.classList[savedIcon === "sun" ? "add" : "remove"]("sun");
 }
-
-
-
-
-
