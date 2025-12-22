@@ -241,7 +241,8 @@ header.sticky .nav-bar {
 }
 
 
-.nav-menu-btn {
+.nav-menu-btn,
+.nav-close-btn {
     display: none;
 }
 
